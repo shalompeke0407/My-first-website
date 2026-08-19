@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>J F | Salon de Eventos Privados </title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            cream: '#FAF7F2',
+            ink: '#2B2622',
+            gold: '#B08D57',
+            goldlight: '#D8C39A',
+            line: '#E7E0D4',
+          }
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['"Jost"', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; }
+  h1, h2, h3, .font-display { font-family: 'Cormorant Garamond', serif; }
+</style>
+</head>
+
+<!-- When I create the other html files,i must make sure they all keep this exact same line at the top so that all your pages have the exact same beautiful background color and smooth text! -->
+
+<body class="bg-brand-cream text-brand-ink antialiased">
+
+<!-- ============================================================
+  EDIT GUIDE
+  - Swap every <img> "src" for your own photo (keep similar sizing).
+  - Text you want to change is inside  EDIT: ... markers.
+  - Colors live in the tailwind.config block above (brand.gold, brand.cream, etc).
+  - Nav links currently point to "#" anchors on this single page —
+    change them to real page URLs if you split this into multiple pages
+=============================================================== -->
+
+<!-- ============ NAVBAR ============ -->
+<header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur border-b border-brand-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center">
+          <span class="font-display text-lg text-brand-green">JF</span>
+        </div>
+        <span class="font-display text-xl tracking-wide"><!-- EDIT: Business name -->Salon de Eventos</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm tracking-wide uppercase">
+        <a href="#home" class="hover:text-brand-gold transition-colors ml-4">Home</a>
+        <a href="#rent" class="hover:text-brand-gold transition-colors ml-8">Aquila Nuestro Espacio</a>
+        <a href="#first-bday" class="hover:text-brand-gold transition-colors mr-6">Combo de Cumpleaño</a>
+        <a href="#baby-shower" class="hover:text-brand-gold transition-colors mr-6">Baby Shower</a>
+        <a href="#packages" class="hover:text-brand-gold transition-colors mr-2">Combos Fiesta</a>
+        <a href="#gallery" class="hover:text-brand-gold transition-colors">Galeria</a>
+        <a href="#about" class="hover:text-brand-gold transition-colors">Sobre Nos0tros</a>
+        <a href="#faq" class="hover:text-brand-gold transition-colors">FAQ</a>
+        <a href="#contact" class="hover:text-brand-gold transition-colors">Contacto</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-4 ml-8">
+        <a href="#contact" class="flex items-center justify-center h-11 px-6 bg-brand-ink text-brand-cream text-sm uppercase tracking-wide leading-none rounded-full hover:bg-brand-gold transition-colors">Reserva Ahora</a>
+      </div>
+
+      <!-- ========= Mobile toggle ========== -->
+      <button id="menuBtn" class="lg:hidden p-2" aria-label="Toggle menu">
+        <svg id="iconOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-brand-line bg-brand-cream">
+    <nav class="flex flex-col px-6 py-4 gap-4 text-sm uppercase tracking-wide">
+      <a href="#home" class="py-1">Home</a>
+      <a href="#rent" class="py-1">Rent Our Space</a>
+      <a href="#first-bday" class="py-1">1st Bday Package</a>
+      <a href="#baby-shower" class="py-1">Baby Shower</a>
+      <a href="#packages" class="py-1">Party Packages</a>
+      <a href="#gallery" class="py-1">Gallery</a>
+      <a href="#about" class="py-1">About</a>
+      <a href="#faq" class="py-1">FAQ</a>
+      <a href="#contact" class="py-1">Contact</a>
+      <a href="#contact" class="mt-2 text-center px-5 py-2.5 bg-brand-ink text-brand-cream rounded-full">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative">
+  <div class="relative h-[70vh] min-h-[480px] w-full overflow-hidden">
+    <!-- EDIT: replace with your hero photo -->
+    <img src="pictures/mainpic.jpg"
+         alt="Salon Principal foto"
+         class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-brand-ink/50"></div>
+    <div class="relative h-full max-w-7xl mx-auto px-6 lg:px-10 flex flex-col items-center justify-center text-center">
+      <p class="uppercase tracking-[0.3em] text-brand-goldlight text-xs sm:text-sm mb-4"><!-- EDIT: eyebrow -->Salon de Eventos Privados</p>
+      <h1 class="font-display text-white text-5xl sm:text-6xl lg:text-7xl mb-6"><!-- EDIT: headline -->Judith Flores Centro de  Eventos</h1>
+      <a href="#contact" class="px-8 py-3 border border-white text-white text-sm uppercase tracking-wide rounded-full hover:bg-white hover:text-brand-ink transition-colors">Reserva tu Evento</a> 
+      <p class="uppercase tracking-[0.3em] text-brand-goldlight text-xs sm:text-sm mt-20"><!-- EDIT: eyebrow -->Donde Nacen Nuestros Recuerdos Para Siempre</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Lo Que Ofrecemos ============ -->
+<!-- the <section id below seems to me that I have to change the "rent" to the name I assigned to my look -->
+<section id="rent" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <p class="uppercase tracking-[0.25em] text-brand-gold text-xs mb-4">Lo Que Tenemos Para Ti</p>
+      <h2 class="font-display text-4xl lg:text-5xl mb-6 leading-tight">
+        <!-- EDIT: section heading -->Un Lugar Para Vivir Momentos Inolvidables
+      </h2>
+      <p class="text-brand-ink/70 leading-relaxed mb-8">
+        <!-- EDIT: body copy -->
+        Cada ocasión especial merece un lugar que esté a la altura de tus recuerdos. Ponemos a tu disposición un espacio amplio y acogedor donde podrás reunir a las personas más importantes para ti y disfrutar de esos momentos que merecen ser recordados.
+
+Ya sea que estés preparando una boda, una fiesta de cumpleaños, una quinceañera, un baby shower, una despedida de soltera, una celebración de compromiso, un homenaje, una reunión familiar, un taller o un encuentro de trabajo, encontrarás un ambiente que puedes adaptar a la ocasión que tengas en mente.
+
+Nos encargamos de ofrecerte un lugar donde puedas celebrar, compartir y disfrutar con tus seres queridos, familiares, amigos o compañeros de trabajo.
+
+Tu celebración es única. Hagamos que también lo sea el lugar donde nacen nuestros recuerdos para siempre.
+      </p>
+ 
+     <a href="#packages" class="inline-block px-7 py-3 bg-brand-ink text-brand-cream text-sm uppercase tracking-wide rounded-full hover:bg-brand-gold transition-colors">Mira lo que Ofrecemos</a>
+    </div>
+    <div class="relative">
+      <!-- EDIT: replace with your photo -->
+      <img src="pictures/image2.jpg"
+           class="w-full h-[420px] object-cover rounded-md shadow-lg" />
+
+      <!-- <div class="absolute -bottom-6 -left-6 w-32 h-32 border-4 border-brand-gold rounded-md hidden sm:block"></div> -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section id="packages" class="py-20 lg:py-28 bg-white border-y border-brand-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="uppercase tracking-[0.25em] text-brand-gold text-xs mb-4">Paquetes Disposables!</p>
+      <h2 class="font-display text-4xl lg:text-5xl"><!-- EDIT: heading -->Paquete Para Cada Nesecidad</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- Card: Baby Shower -->
+      <div id="baby-shower" class="group">
+        <div class="overflow-hidden rounded-md mb-6">
+          <!-- EDIT: photo -->
+          <img src="pictures/image3.jpg"
+               alt="Baby Shower Dragon Pic"
+               class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-display text-2xl mb-3">Paquete de Baby Shower</h3>
+        <p class="text-brand-ink/70 text-sm leading-relaxed mb-4">
+          <!-- EDIT: copy -->
+          Haz de este momento tan especial un recuerdo inolvidable. Nuestro espacio es ideal para organizar un hermoso baby shower rodeado de familiares y amigos, con un ambiente cómodo, agradable y lleno de alegría.
+
+Te ofrecemos un lugar preparado para que puedas disfrutar de la celebración sin complicaciones, compartir juegos, comida, regalos y momentos especiales con tus invitados.
+
+Tú encárgate de celebrar y disfrutar; nosotros te ayudamos a crear el escenario perfecto para darle la bienvenida a tu bebé..
+        </p>
+        <a href="#contact" class="text-brand-gold text-sm uppercase tracking-wide border-b border-brand-gold pb-1">Mira lo que Ofrecemos!</a>
+      </div>
+
+      <!-- Card: Wedding -->
+      <div id="first-bday" class="group">
+        <div class="overflow-hidden rounded-md mb-6">
+          <!-- EDIT: photo -->
+          <img src="pictures/image4.jpg"
+               alt="Wedding Pictures"
+               class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-display text-2xl mb-3">Paquete de Bodas</h3>
+        <p class="text-brand-ink/70 text-sm leading-relaxed mb-4">
+          Celebra el amor y el comienzo de una nueva etapa en un lugar preparado para hacer de tu boda un momento inolvidable. Creamos un ambiente donde la elegancia, la alegría y los detalles especiales se unen para acompañarte en uno de los días más importantes de tu vida.
+
+Permite que tus invitados disfruten, comparte cada sonrisa y vive cada instante junto a las personas que más quieres. Nuestro espacio está pensado para que puedas concentrarte en lo verdaderamente importante: disfrutar de tu gran día y celebrar el amor que los une.
+
+Porque una historia de amor merece comenzar con un día que recordarás para siempre.
+        </p>
+        <a href="#contact" class="text-brand-gold text-sm uppercase tracking-wide border-b border-brand-gold pb-1">Mira lo Que Ofrecemos!</a>
+      </div>
+
+      <!-- Card: Tea Party -->
+      <div class="group">
+        <div class="overflow-hidden rounded-md mb-6">
+          <!-- EDIT: photo -->
+          <img src="pictures/image5.jpg"
+               alt=" party setting"
+               class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" />
+        </div>
+        <h3 class="font-display text-2xl mb-3">Paquete Fiesta</h3>
+        <p class="text-brand-ink/70 text-sm leading-relaxed mb-4">
+          <!-- EDIT: copy -->
+          Dale a tu próxima fiesta el ambiente que se merece y prepárate para disfrutar de una celebración llena de alegría, música y buenos momentos. Nuestro espacio está pensado para que puedas compartir con familiares y amigos y crear recuerdos que permanecerán contigo por mucho tiempo,Tú trae la alegría, nosotros ponemos el espacio para que la celebración comience.
+        </p>
+        <a href="#contact" class="text-brand-gold text-sm uppercase tracking-wide border-b border-brand-gold pb-1">mira lo que ofrecemos!</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RATES / WHAT'S INCLUDED ============ -->
+<section id="about" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <p class="uppercase tracking-[0.25em] text-brand-gold text-xs mb-4">No Quieres un Paquete, No Hay Problema</p>
+      <h2 class="font-display text-4xl lg:text-5xl">Tu Evento, A Tu Manera </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-10">
+
+      <!-- Rates -->
+      <div class="bg-white border border-brand-line rounded-md p-8">
+        <h3 class="font-display text-2xl mb-6">Costo De Horas Flexible</h3>
+        <p class="text-xs uppercase tracking-wide text-brand-ink/50 mb-6">4-horas como minimo requerido </p>
+        <div class="space-y-4 mb-6">
+          <div class="flex justify-between items-center border-b border-brand-line pb-4">
+            <span class="text-sm">Dia de Semana (Lunes–Viernes)</span>
+            <span class="font-display text-2xl text-brand-gold"><!-- EDIT: rate -->$70<span class="text-sm text-brand-ink/50">/hr</span></span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm">Fin de Semana & Dias Festivos</span>
+            <span class="font-display text-2xl text-brand-gold"><!-- EDIT: rate -->$120<span class="text-sm text-brand-ink/50">/hr</span></span>
+          </div>
+        </div>
+        <p class="text-xs text-brand-ink/60 leading-relaxed">
+          <!-- EDIT: deposit note -->
+          Se requiere un depósito reembolsable por daños de $110 (se reembolsarán $100 después de su evento).
+        </p>
+      </div>
+
+      <!-- What's Included -->
+      <div class="bg-white border border-brand-line rounded-md p-8">
+        <h3 class="font-display text-2xl mb-6">¿Qué está incluido?</h3>
+        <ul class="space-y-3 text-sm text-brand-ink/70">
+          <!-- EDIT: list items -->
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Sillas Blancas para tus invitados</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Area Conveniente para una Barbacoa</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>8 Mesas Redondas de 6 pies de anchas para Maestros</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Servicio de Bartender</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span> Un Castillo Trampoline para Niños</li>
+        </ul>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="bg-white border border-brand-line rounded-md p-8">
+        <h3 class="font-display text-2xl mb-6">Optional Add-Ons</h3>
+        <ul class="space-y-3 text-sm text-brand-ink/70">
+          <!-- EDIT: list items -->
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Mesa Rectangular — $10 Cada una (hasta 5)</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Buffet  — $80</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>4 Mesas Rectangular con Decoracion</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Centro de Fotografias</li>
+          <li class="flex gap-3"><span class="text-brand-gold">—</span>Video Cinematografico Aereo con Drone</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Venue stats -->
+    <div class="mt-16 grid sm:grid-cols-3 gap-8 text-center">
+      <div>
+        <p class="font-display text-4xl text-brand-gold mb-2"><!-- EDIT -->2,500</p>
+        <p class="text-xs uppercase tracking-wide text-brand-ink/60">Pies Quadrado de Espacio</p>
+      </div>
+      <div>
+        <p class="font-display text-4xl text-brand-gold mb-2">∞</p>
+        <p class="text-xs uppercase tracking-wide text-brand-ink/60">Personalizacion para Lograr tu Vision</p>
+      </div>
+      <div>
+        <p class="font-display text-4xl text-brand-gold mb-2">4hr</p>
+        <p class="text-xs uppercase tracking-wide text-brand-ink/60">De Alquiler Como Minimo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-20 lg:py-28 bg-white border-y border-brand-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="uppercase tracking-[0.25em] text-brand-gold text-xs mb-4">Galeria de Fotos</p>
+      <h2 class="font-display text-4xl lg:text-5xl">Una Vista en el Recuerdo</h2>
+      <p class="text-brand-ink/60 mt-4 text-sm">DONDE NACEN NUESTROS RECUERDOS PARA SIEMPRE.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <!-- EDIT: replace each src below with your own photos -->
+      <img src="pictures/image6.jpeg" class="w-full h-56 object-cover rounded-md" alt="Foto Cenando" />
+      <img src="pictures/image7.jpeg" class="w-full h-56 object-cover rounded-md" alt="Loschichis" />
+     
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=600&auto=format&fit=crop" class="w-full h-56 object-cover rounded-md" alt="Gallery photo 3" />
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=600&auto=format&fit=crop" class="w-full h-56 object-cover rounded-md" alt="Gallery photo 4" />
+      <img src="pictures/image8.jpeg" class="w-full h-56 object-cover rounded-md" alt="Oliver" />
+      <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=600&auto=format&fit=crop" class="w-full h-56 object-cover rounded-md" alt="Gallery photo 6" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-20 lg:py-28">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10">
+    <div class="text-center mb-14">
+      <p class="uppercase tracking-[0.25em] text-brand-gold text-xs mb-4">FAQ</p>
+      <h2 class="font-display text-4xl lg:text-5xl">Preguntas Frecuentes</h2>
+    </div>
+    <div class="divide-y divide-brand-line border-t border-b border-brand-line">
+      <!-- EDIT: questions/answers -->
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-xl">Excite un Tiempo Minimo Para Rentar?</span>
+          <span class="text-brand-gold group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-brand-ink/70 text-sm mt-3 leading-relaxed">Si, Toda Reserva Requiere un Minimo de 4 Horas.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-xl">Es el Deposito Rembolsable?</span>
+          <span class="text-brand-gold group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-brand-ink/70 text-sm mt-3 leading-relaxed">Una portion de tu Rembolso el Rembolsable Posterios a la Investigation de Daños.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer list-none">
+          <span class="font-display text-xl">Puedo traer yo mi propio servicio de Banquete?</span>
+          <span class="text-brand-gold group-open:rotate-45 transition-transform text-2xl">+</span>
+        </summary>
+        <p class="text-brand-ink/70 text-sm mt-3 leading-relaxed">Si — Tenemos una area disposable para banquets afuera.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / CTA ============ -->
+<section id="contact" class="py-20 lg:py-28 bg-brand-ink text-brand-cream">
+  <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+    <p class="uppercase tracking-[0.25em] text-brand-goldlight text-xs mb-4">Contactenos</p>
+    <h2 class="font-display text-4xl lg:text-5xl mb-6">Planiemos tu Evento</h2>
+    <p class="text-brand-cream/70 mb-10 max-w-xl mx-auto">
+      <!-- EDIT: contact intro -->
+      Ponte en contacto con tu fecha, número de invitados y visión; nosotros nos encargamos del resto.
+    </p>
+
+    <form class="grid sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto mb-12">
+      <input type="text" placeholder="Nombre" class="bg-transparent border border-brand-cream/30 rounded-md px-4 py-3 placeholder-brand-cream/50 focus:outline-none focus:border-brand-gold sm:col-span-1" />
+      <input type="email" placeholder="Correo Electronico" class="bg-transparent border border-brand-cream/30 rounded-md px-4 py-3 placeholder-brand-cream/50 focus:outline-none focus:border-brand-gold sm:col-span-1" />
+      <input type="text" placeholder="Fecha del Evento" class="bg-transparent border border-brand-cream/30 rounded-md px-4 py-3 placeholder-brand-cream/50 focus:outline-none focus:border-brand-gold sm:col-span-2" />
+      <textarea placeholder="Cuentanos Sobre Tu Evento" rows="4" class="bg-transparent border border-brand-cream/30 rounded-md px-4 py-3 placeholder-brand-cream/50 focus:outline-none focus:border-brand-gold sm:col-span-2"></textarea>
+      <button type="submit" class="sm:col-span-2 px-8 py-3 bg-brand-gold text-brand-ink text-sm uppercase tracking-wide rounded-full hover:bg-brand-goldlight transition-colors">Reserva Tu Evento Ahora!</button>
+    </form>
+
+    <div class="flex flex-col sm:flex-row justify-center gap-8 text-sm text-brand-cream/70">
+      <!-- EDIT: contact details -->
+      <p>3325 96th East  #D<br />Tacoma, WA 98446</p>
+      <p>Tel: (253) 906-8972</p>
+      <p>florianjudith2116@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-8 border-t border-brand-line">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-brand-ink/50">
+    <p>&#120126; Baruch Atah Adonai בָּרוּךְ אַתָּה אֲדֹנָי GioDina</p>
+    <div class="flex gap-6 uppercase tracking-wide">
+      <a href="#home" class="hover:text-brand-gold">Home</a>
+      <a href="#packages" class="hover:text-brand-gold">Paquetes</a>
+      <a href="#faq" class="hover:text-brand-gold">FAQ</a>
+      <a href="#contact" class="hover:text-brand-gold">Contactenos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('iconOpen');
+  const iconClose = document.getElementById('iconClose');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+  });
+  // Close mobile menu after clicking a link
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+</script>
+
+</body>
+</html>
+
